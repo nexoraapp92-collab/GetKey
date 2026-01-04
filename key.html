@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Get Key NOVA</title>
+    <style>
+        body {
+            background: #0f0f0f;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 10px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 0 10px #00ffc3;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            background: #00ffc3;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+        .key {
+            margin-top: 10px;
+            color: #00ffc3;
+            word-break: break-all;
+            font-size: 14px;
+        }
+        #result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>GET KEY</h2>
+
+    <button onclick="getKey()">Get Key</button>
+    <div class="key" id="keyBox"></div>
+
+    <input type="text" id="inputKey" placeholder="Masukkan key">
+    <button onclick="checkKey()">Cek Key</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+const FIXED_KEY = "NOVA_USER_FREE 456789123";
+
+function getKey() {
+    document.getElementById("keyBox").innerText = FIXED_KEY;
+}
+
+function checkKey() {
+    const input = document.getElementById("inputKey").value;
+
+    if (input === FIXED_KEY) {
+        document.getElementById("result").innerText = "✅ KEY VALID";
+        document.getElementById("result").style.color = "lime";
+    } else {
+        document.getElementById("result").innerText = "❌ KEY TIDAK VALID";
+        document.getElementById("result").style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>
